@@ -1,0 +1,59 @@
+{% extends 'ocrfrontend/base.html' %}
+{% load static %}
+{% block title %}Home Page{% endblock %}
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="{% static 'ocrfrontend/css/home.css' %}">
+{% endblock %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="modal fade" id="processingModal" tabindex="-1" aria-labelledby="processingModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="processingModalLabel">Processing Document</h5>
+                        </div>
+                        <div class="modal-body">
+                            <div class="progress">
+                                <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 50%"></div>
+                            </div>
+                            <p id="progress-text" class="mt-3">Starting...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="welcome-text">
+                <h1 class="mb-4">Welcome to the OCR Info Extraction System</h1>
+                <p class="lead mb-4">Extract information from your PAN/AADHAAR with ease.</p>
+                <label for="fileInput" class="btn btn-primary btn-lg">
+                    Upload Document
+                </label>
+                <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;">
+            </div>
+            <div id="preview-section" class="d-none">
+                <div class="preview-box mb-3 border border-2 rounded p-2">
+                    <img id="preview-image" class="img-fluid rounded" alt="Document Preview" />
+                </div>
+                <div class="d-flex justify-content-center gap-3">
+                    <button id="processBtn" class="btn btn-success btn-lg">Process Image</button>
+                    <label for="fileInput" class="btn btn-secondary btn-lg">Change Document</label>
+                </div>
+            </div>
+            <div id="result-section" class="d-none mt-5">
+                <h2 class="mb-4">Extracted Information</h2>
+                <h4 id="pan-card-number" class="d-none mt-4">PAN Card Number: <span></span></h4>
+                <h4 id="aadhaar-number" class="d-none mt-4">Aadhaar Number: <span></span></h4>
+                <pre id="extracted-text" class="bg-light p-3 rounded"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block javascript %}
+    <script type="text/javascript" src="{% static 'ocrfrontend/js/home.js' %}"></script>
+{% endblock %}
+
+{% comment %}
+    {% url 'ocr_frontend:upload' %}
+{% endcomment %}
